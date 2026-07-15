@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5b5cf0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>DigitalMart Pro</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="%235b5cf0"/><path d="M22 18h12c8 0 14 6 14 14S42 46 34 46H22V18zm10 8h-4v12h4c3 0 6-2 6-6s-3-6-6-6z" fill="white"/></svg>'
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <div>
+            <p class="brand-title">DigitalMart Pro</p>
+            <p class="brand-subtitle">Toko produk digital minimalis</p>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#beranda">Beranda</a>
+          <a href="#katalog">Katalog</a>
+          <a href="#cara-beli">Cara Beli</a>
+          <a href="#payment">Payment</a>
+          <a href="#admin">Admin</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="openCartBtn" class="ghost-btn">
+            Keranjang <span id="cartCountBadge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="storePage" class="page active">
+          <section id="beranda" class="hero">
+            <div class="hero-copy">
+              <span class="hero-badge">Digital store demo siap pakai</span>
+              <h1>Website jualan produk digital dengan checkout lengkap.</h1>
+              <p>
+                Desain dibuat minimalis, punya katalog, keranjang, checkout,
+                pilihan pembayaran, pengiriman akun/lisensi otomatis, dan panel
+                admin untuk tambah stok serta tarik saldo.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#katalog" class="primary-btn">Lihat katalog</a>
+                <a href="#admin" class="secondary-btn">Masuk admin</a>
+              </div>
+
+              <ul class="hero-stats">
+                <li>
+                  <strong id="heroProductCount">0</strong>
+                  <span>produk aktif</span>
+                </li>
+                <li>
+                  <strong id="heroStockCount">0</strong>
+                  <span>stok tersedia</span>
+                </li>
+                <li>
+                  <strong>24/7</strong>
+                  <span>pembayaran simulasi</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="hero-panel">
+              <div class="mini-card">
+                <p>Status toko</p>
+                <h3>Siap menerima pesanan</h3>
+                <span>Checkout otomatis + stok real-time</span>
+              </div>
+              <div class="mini-grid">
+                <article>
+                  <p>Payment</p>
+                  <strong>QRIS, VA, E-Wallet</strong>
+                </article>
+                <article>
+                  <p>Pengiriman</p>
+                  <strong>Instan setelah bayar</strong>
+                </article>
+                <article>
+                  <p>Dashboard</p>
+                  <strong>Panel admin aman</strong>
+                </article>
+                <article>
+                  <p>Mode demo</p>
+                  <strong>Siap diuji sebagai pembeli</strong>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="notice-card">
+            <div>
+              <h2>Catatan penggunaan</h2>
+              <p>
+                Template ini aman untuk jualan lisensi, voucher, akses kursus,
+                atau produk digital yang memang Anda miliki hak jualnya. Ganti
+                nama produk, logo, harga, dan aturan pengiriman sesuai bisnis
+                Anda.
+              </p>
+            </div>
+          </section>
+
+          <section id="katalog" class="catalog-section">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Katalog</p>
+                <h2>Produk digital tersedia</h2>
+              </div>
+              <div class="filters">
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Cari produk digital..."
+                />
+                <select id="categoryFilter">
+                  <option value="Semua">Semua kategori</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="productGrid" class="product-grid"></div>
+          </section>
+
+          <section id="cara-beli" class="steps-section">
+            <div class="section-head simple">
+              <div>
+                <p class="eyebrow">Cara beli</p>
+                <h2>Alur pembeli sudah diatur</h2>
+              </div>
+            </div>
+
+            <div class="steps-grid">
+              <article>
+                <span>01</span>
+                <h3>Pilih produk</h3>
+                <p>Masukkan produk ke keranjang dari katalog yang tersedia.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>Isi data</h3>
+                <p>Masukkan nama, email, dan nomor WhatsApp saat checkout.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>Pilih pembayaran</h3>
+                <p>
+                  Tersedia simulasi QRIS, transfer bank, e-wallet, dan virtual
+                  account.
+                </p>
+              </article>
+              <article>
+                <span>04</span>
+                <h3>Pesanan selesai</h3>
+                <p>
+                  Sistem akan menampilkan lisensi atau kredensial stok yang
+                  tersedia setelah pembayaran sukses.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section id="payment" class="payment-section">
+            <div class="section-head simple">
+              <div>
+                <p class="eyebrow">Payment</p>
+                <h2>Metode pembayaran lengkap</h2>
+              </div>
+            </div>
+
+            <div class="payment-grid">
+              <article class="payment-card active" data-payment-card="QRIS">
+                <span>QR</span>
+                <h3>QRIS</h3>
+                <p>Pembayaran cepat untuk semua aplikasi e-wallet dan m-banking.</p>
+              </article>
+              <article class="payment-card" data-payment-card="Virtual Account">
+                <span>VA</span>
+                <h3>Virtual Account</h3>
+                <p>Transfer otomatis dengan nomor VA demo yang dibuat saat checkout.</p>
+              </article>
+              <article class="payment-card" data-payment-card="E-Wallet">
+                <span>EW</span>
+                <h3>E-Wallet</h3>
+                <p>Simulasi pembayaran via DANA, OVO, GoPay, dan ShopeePay.</p>
+              </article>
+              <article class="payment-card" data-payment-card="Transfer Bank">
+                <span>BT</span>
+                <h3>Bank Transfer</h3>
+                <p>Pilihan rekening manual untuk pesanan yang ingin diverifikasi.</p>
+              </article>
+            </div>
+            <div id="paymentInfoPanel" class="payment-info-panel"></div>
+          </section>
+        </section>
+
+        <section id="adminPage" class="page admin-page">
+          <div id="adminLoginView" class="admin-login-wrap">
+            <div class="login-card">
+              <p class="eyebrow">Admin area</p>
+              <h2>Masuk ke dashboard admin</h2>
+              <p>
+                Halaman ini hanya untuk admin agar bisa mengelola stok dan hasil
+                pembayaran.
+              </p>
+
+              <form id="adminLoginForm" class="auth-form">
+                <label>
+                  ID Admin
+                  <input type="text" id="adminId" placeholder="Masukkan ID admin" required />
+                </label>
+                <label>
+                  Password
+                  <input type="password" id="adminPassword" placeholder="Masukkan password admin" required />
+                </label>
+                <button type="submit" class="primary-btn full">Login admin</button>
+              </form>
+            </div>
+          </div>
+
+          <div id="adminDashboardView" class="admin-dashboard hidden">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Dashboard admin</p>
+                <h2>Kelola produk, stok, pesanan, dan saldo</h2>
+              </div>
+              <div class="admin-head-actions">
+                <button id="resetDemoBtn" class="ghost-btn">Reset demo</button>
+                <button id="logoutAdminBtn" class="secondary-btn">Logout</button>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <article>
+                <p>Produk aktif</p>
+                <strong id="summaryProducts">0</strong>
+              </article>
+              <article>
+                <p>Total stok</p>
+                <strong id="summaryStocks">0</strong>
+              </article>
+              <article>
+                <p>Pesanan masuk</p>
+                <strong id="summaryOrders">0</strong>
+              </article>
+              <article>
+                <p>Saldo bisa ditarik</p>
+                <strong id="summaryBalance">Rp0</strong>
+              </article>
+            </div>
+
+            <div class="admin-grid">
+              <section class="admin-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Tambah stok</p>
+                    <h3>Masukkan akun atau lisensi</h3>
+                  </div>
+                </div>
+
+                <form id="stockForm" class="stock-form">
+                  <label>
+                    Produk
+                    <select id="stockProduct" required></select>
+                  </label>
+                  <label>
+                    Gmail
+                    <input id="stockUsername" type="email" placeholder="contoh: user@mail.com" required />
+                  </label>
+                  <label>
+                    Password
+                    <input id="stockSecret" type="text" placeholder="Masukkan password akun" required />
+                  </label>
+                  <label>
+                    Sisa durasi akun
+                    <input id="stockDuration" type="text" placeholder="contoh: 1 bulan" required />
+                  </label>
+                  <button type="submit" class="primary-btn full">Tambah stok</button>
+                </form>
+              </section>
+
+              <section class="admin-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Tambah produk</p>
+                    <h3>Buat item baru</h3>
+                  </div>
+                </div>
+
+                <form id="productForm" class="stock-form">
+                  <label>
+                    Nama produk
+                    <input id="productName" type="text" placeholder="Contoh: Design Suite Pro" required />
+                  </label>
+                  <label>
+                    Kategori
+                    <input id="productCategory" type="text" placeholder="Contoh: Design" required />
+                  </label>
+                  <label>
+                    Harga
+                    <input id="productPrice" type="number" min="1000" step="1000" placeholder="50000" required />
+                  </label>
+                  <label>
+                    Deskripsi singkat
+                    <input id="productDescription" type="text" placeholder="Akses digital legal dengan pengiriman instan" required />
+                  </label>
+                  <button type="submit" class="secondary-btn full">Tambah produk</button>
+                </form>
+              </section>
+
+              <section class="admin-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Akun payment</p>
+                    <h3>Tujuan pembayaran admin</h3>
+                  </div>
+                </div>
+
+                <form id="paymentSettingsForm" class="stock-form">
+                  <label>
+                    Nama penerima
+                    <input id="paymentOwner" type="text" placeholder="Nama admin / nama toko" required />
+                  </label>
+                  <label>
+                    Nomor QRIS admin
+                    <input id="paymentQris" type="text" placeholder="contoh: 12345" required />
+                  </label>
+                  <label>
+                    Nomor e-wallet admin
+                    <input id="paymentEwallet" type="text" placeholder="contoh: 12345" required />
+                  </label>
+                  <label>
+                    Nomor virtual account admin
+                    <input id="paymentVa" type="text" placeholder="contoh: 12345" required />
+                  </label>
+                  <label>
+                    Rekening SeaBank admin
+                    <input id="paymentBank" type="text" placeholder="SeaBank 12345 a/n Nama Admin" required />
+                  </label>
+                  <button type="submit" class="secondary-btn full">Simpan tujuan payment</button>
+                </form>
+              </section>
+
+              <section class="admin-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Penarikan</p>
+                    <h3>Tarik hasil payment</h3>
+                  </div>
+                </div>
+
+                <form id="withdrawForm" class="stock-form">
+                  <label>
+                    Nominal
+                    <input id="withdrawAmount" type="number" min="10000" step="1000" placeholder="100000" required />
+                  </label>
+                  <label>
+                    Metode
+                    <select id="withdrawMethod" required>
+                      <option value="Transfer Bank">Transfer Bank</option>
+                      <option value="DANA">DANA</option>
+                      <option value="OVO">OVO</option>
+                      <option value="GoPay">GoPay</option>
+                    </select>
+                  </label>
+                  <label>
+                    Nama rekening / akun
+                    <input id="withdrawTarget" type="text" placeholder="Nama pemilik akun" required />
+                  </label>
+                  <button type="submit" class="primary-btn full">Ajukan penarikan</button>
+                </form>
+              </section>
+            </div>
+
+            <div class="admin-grid lower">
+              <section class="admin-card wide">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Stok saat ini</p>
+                    <h3>Inventori lisensi</h3>
+                  </div>
+                </div>
+                <div id="inventoryList" class="inventory-list"></div>
+              </section>
+
+              <section class="admin-card wide">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Pesanan terbaru</p>
+                    <h3>Riwayat order</h3>
+                  </div>
+                </div>
+                <div id="ordersTable" class="table-wrap"></div>
+              </section>
+
+              <section class="admin-card wide">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Riwayat penarikan</p>
+                    <h3>Withdrawal admin</h3>
+                  </div>
+                </div>
+                <div id="withdrawList" class="withdraw-list"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside id="cartDrawer" class="cart-drawer">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">Keranjang</p>
+          <h3>Belanja produk digital</h3>
+        </div>
+        <button id="closeCartBtn" class="icon-btn">×</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotalValue">Rp0</strong>
+        </div>
+        <button id="checkoutBtn" class="primary-btn full">Lanjut checkout</button>
+      </div>
+    </aside>
+
+    <div id="overlay" class="overlay hidden"></div>
+
+    <section id="checkoutModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">Checkout</p>
+            <h3>Selesaikan pesanan Anda</h3>
+          </div>
+          <button id="closeCheckoutBtn" class="icon-btn">×</button>
+        </div>
+
+        <form id="checkoutForm" class="checkout-grid">
+          <div class="checkout-col">
+            <label>
+              Nama pembeli
+              <input id="buyerName" type="text" required placeholder="Nama lengkap" />
+            </label>
+            <label>
+              Email
+              <input id="buyerEmail" type="email" required placeholder="nama@email.com" />
+            </label>
+            <label>
+              WhatsApp
+              <input id="buyerPhone" type="text" required placeholder="08xxxxxxxxxx" />
+            </label>
+            <label>
+              Metode pembayaran
+              <select id="paymentMethod" required>
+                <option value="QRIS">QRIS</option>
+                <option value="Virtual Account">Virtual Account</option>
+                <option value="E-Wallet">E-Wallet</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="checkout-col summary">
+            <div id="checkoutSummary"></div>
+            <div id="paymentDestination" class="success-block"></div>
+            <button type="submit" class="primary-btn full">
+              Bayar sekarang
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="successModal" class="modal hidden">
+      <div class="modal-card success">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">Pesanan berhasil</p>
+            <h3>Data akses siap digunakan</h3>
+          </div>
+          <button id="closeSuccessBtn" class="icon-btn">×</button>
+        </div>
+        <div id="successContent" class="success-content"></div>
+      </div>
+    </section>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
